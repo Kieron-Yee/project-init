@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "full_command": ["{{FULL_TEST_COMMAND_ARGV}}"],
+  "ignore": ["docs/**", "**/*.md"],
+  "always_full_on": [
+    "{{LOCKFILE_OR_TEST_CONFIG_GLOB}}",
+    "tests/conftest.py",
+    "tests/support/**"
+  ],
+  "areas": [
+    {
+      "id": "{{AREA_ID}}",
+      "sources": ["{{SOURCE_GLOB}}"],
+      "tests": ["{{TEST_GLOB}}"],
+      "commands": [
+        ["{{TEST_RUNNER_ARGV}}", "{{TEST_PATH_ARG}}"]
+      ]
+    }
+  ]
+}

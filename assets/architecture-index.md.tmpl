@@ -1,0 +1,30 @@
+# Architecture index
+
+> Module map and router. Read only the module documents touched by this task and
+> the related ADRs they link to. Do not load all ADRs.
+> Back to the root router: [docs/index.md](../index.md).
+
+## Modules
+
+| Module | Code scope | Architecture doc | Related ADR |
+| --- | --- | --- | --- |
+| `{{MODULE_NAME}}` | `{{MODULE_PATH_GLOB}}` | [{{ARCH_DOC_NAME}}]({{ARCH_DOC_PATH}}) | `{{ADR_PATHS}}` |
+
+Replace the placeholder row with real modules or delete it when no module map exists.
+Do not leave template placeholders in a generated file.
+
+## Conventions
+
+- Each module document covers its responsibilities, boundaries, dependency direction,
+  important data flow and invariants.
+- Record “why” in ADRs; keep the current “what/where” in the module document.
+- A decision that replaces an earlier one: add a new ADR and mark the old one
+  `superseded by ADR-NNNN`; do not rewrite history.
+- For a shared module, list every consumer area in the testing map or rely on the
+  build graph to compute the reverse dependency closure.
+
+## When to update
+
+- A module gains/loses a responsibility or changes its boundary.
+- A dependency direction or public interface changes.
+- A significant design choice has been made (add an ADR and link it here).

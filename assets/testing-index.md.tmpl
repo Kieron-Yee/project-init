@@ -1,0 +1,43 @@
+# Testing index
+
+> Test router. Read this before changing code, then run the matched test domains.
+> Full strategy and rules: [strategy.md](strategy.md).
+> Back to the root router: [docs/index.md](../index.md).
+
+## Canonical commands
+
+| Purpose | Command |
+| --- | --- |
+| Focused test while developing | `{{FOCUSED_TEST_COMMAND}}` |
+| Affected test closure before handoff | `{{AFFECTED_TEST_COMMAND}}` |
+| Full suite (CI/main/nightly/release) | `{{FULL_TEST_COMMAND}}` |
+| Test discovery / validation | `{{TEST_DISCOVERY_COMMAND}}` |
+
+Only record commands that have been checked against this repository. Use `TODO:` for
+unknowns and say so in the final report. Do not leave template placeholders in a
+generated file.
+
+## Test domains
+
+| Test domain | Covers code / requirements | Test location | Run when | Command |
+| --- | --- | --- | --- | --- |
+| `{{TEST_DOMAIN}}` | `{{COVERS}}` | `{{TEST_PATH}}` | `{{TRIGGER}}` | `{{DOMAIN_COMMAND}}` |
+
+The row above is a placeholder. Add real domains; keep each row to one test domain.
+
+## Selection and fallback
+
+- Preferred selection backend: `{{NATIVE_AFFECTED_TOOL_OR_TEST_MAP}}`.
+- Default when the changed path is unmapped, shared, global, or ambiguous: **run the
+  full suite**. The full suite also runs in CI / nightly / before release.
+- A generic map (`tests/test-map.json`) is a conservative approximation and does not
+  compute transitive dependencies. Use the build graph when available; otherwise
+  list shared sources in every consumer area or in `always_full_on`.
+- Verify a dry run after changing the selector:
+  `python3 scripts/test_affected.py --root . --base origin/main --dry-run`.
+
+## Evidence required in the final report
+
+List tests added/changed, commands actually run with results, tests not run and why,
+and whether the selection was local or a full fallback. Never write “all tests pass”
+without the command output behind it.

@@ -1,0 +1,64 @@
+# AGENTS.md
+
+<!-- project-init:managed:start -->
+This file is the short, always-loaded entry point for coding agents. Details live in
+`docs/`; keep this file as a map.
+
+## Project snapshot
+- Name: {{PROJECT_NAME}}
+- Purpose: {{PROJECT_PURPOSE}}
+- Stack: {{STACK}}
+- Primary code paths: {{MAIN_CODE_PATHS}}
+
+## Before editing code (mandatory)
+1. Read `docs/index.md` and follow ONLY the rows that match this task.
+2. Open the matched domain index, then the smallest set of linked docs.
+3. Read `docs/testing/INDEX.md` for the affected test domains.
+4. Before editing, state a short Reading Contract:
+   - Task type:
+   - Docs read:
+   - Requirement / acceptance criteria:
+   - Architecture constraints / ADRs:
+   - Tests to add or update:
+   - Docs expected to update:
+5. If requirements or architecture are unclear or conflict, stop and ask. Do not guess.
+
+## Commands
+Only keep commands here that have been checked against this repository.
+- Setup: {{SETUP_COMMAND}}
+- Focused test: {{FOCUSED_TEST_COMMAND}}
+- Affected test closure: {{AFFECTED_TEST_COMMAND}}
+- Full tests: {{FULL_TEST_COMMAND}}
+- Lint / typecheck: {{LINT_TYPECHECK_COMMAND}}
+
+## Task routing entry
+`docs/index.md` is the router. Typical destinations:
+- Requirements and behavior: `docs/requirements/INDEX.md`
+- Architecture, modules, boundaries: `docs/architecture/INDEX.md`
+- Tests and impact selection: `docs/testing/INDEX.md` and `docs/testing/strategy.md`
+- Architecture decisions: `docs/adr/INDEX.md`
+
+## Hard rules
+- Never read all of `docs/` by default; use the indexes and links.
+- Never edit generated files by hand; use the generator.
+- {{ADDITIONAL_INVARIANTS_OR_SECURITY_RULES}}
+
+## Tests and documentation (mandatory)
+- New behavior needs new or updated tests.
+- A bug fix starts with a failing reproduction test (or states why one is impossible).
+- Run the affected test closure before finishing: `{{AFFECTED_TEST_COMMAND}}`.
+  If the change is unmapped, shared, or touches dependencies, test config, schema,
+  or CI, use the full suite or explicitly leave it to the CI gate and say so.
+- Update the docs named by `docs/index.md` in the same change.
+- A significant architecture choice gets a new ADR; do not silently rewrite old ADRs.
+- Never delete, skip, or weaken a failing test just to make the command pass.
+
+## Final report
+Include: tests added/changed; commands run and their results; tests not run and why;
+docs updated; unresolved risks. If verification was not run, say `not run` and why.
+
+## Where to look next
+- Project overview for humans: `README.md`
+- Doc routing: `docs/index.md`
+- Test strategy: `docs/testing/strategy.md`
+<!-- project-init:managed:end -->

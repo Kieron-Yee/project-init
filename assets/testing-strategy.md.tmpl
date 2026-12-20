@@ -1,0 +1,65 @@
+# Testing strategy
+
+This is the durable policy behind [testing/INDEX.md](INDEX.md). Read it when writing
+tests or changing the test harness. The short routing table remains the starting point.
+
+## Scope and stack
+
+- Test framework and version: `{{TEST_FRAMEWORK}}`
+- Primary test command: `{{FULL_TEST_COMMAND}}`
+- Environment prerequisites: `{{TEST_ENVIRONMENT}}`
+- Affected selection: `{{AFFECTED_SELECTION_BACKEND}}`
+
+## Test layers
+
+| Layer | What it proves | Typical location | Cost |
+| --- | --- | --- | --- |
+| Unit | Pure logic, edge cases, error branches; no real network/DB | `tests/unit/` or co-located | fast |
+| Integration | Boundaries: DB, filesystem, HTTP handler, queue | `tests/integration/` | seconds |
+| Contract | Consumer/provider API and event/schema contracts | `tests/contract/` | seconds |
+| E2E / smoke | A few critical user journeys through real entry points | `tests/e2e/`, `tests/smoke/` | slow |
+
+Test each behavior at the cheapest layer that can catch it. Keep E2E limited to
+critical flows. Every acceptance criterion needs a test or an explicit coverage gap.
+
+## Required tests
+
+- **New behavior:** add or update tests for the main path and an important error/edge
+  case. Reference requirement IDs where possible.
+- **Bug fix:** write a regression test that fails before the fix (or explain why that
+  is impossible in this environment).
+- **Interface change:** update contract/consumer tests.
+- **Pure docs/comments change:** tests may not be needed; say so in the PR.
+- Do not delete, skip, or weaken a failing test merely to make a command green.
+
+## Determinism and data
+
+- Fixed clock/random seed; no reliance on wall-clock timing or test order.
+- Isolated test data/temp directories/containers; clean up after each test.
+- No real external network in unit tests; use fakes at the boundary.
+- Avoid arbitrary sleeps; wait on observable conditions.
+- Flaky test policy: `{{FLAKY_POLICY_OR_TODO}}`. Do not silently rerun until green.
+
+## Impact closure
+
+For each change run, at minimum, the closure of:
+changed-module tests; tests that depend on the changed module; demand/acceptance
+tests; consumer/contract tests; relevant critical smoke tests; the changed tests.
+
+**Fallback to full** for unknown paths, shared/global code, dependency/lock files,
+test runner/fixtures/config, CI, schema/migrations or when the map doesn't prove
+coverage. Full tests also run on main/merge queue, nightly and before release.
+If the whole suite takes only a minute or two, running it every time is simpler.
+
+## Evidence
+
+In the final report and PR, record:
+
+```text
+Tests added/changed:
+Commands run + results:
+Not run + reason:
+Selection notes (local area or full fallback):
+```
+
+Any test that wasn't actually run is `not run`, not “should pass”.

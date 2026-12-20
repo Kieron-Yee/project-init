@@ -1,0 +1,54 @@
+# Docs index
+
+> This is a **router**, not an encyclopedia. Read it before changing code, then open
+> only the docs selected for the current task. Do not read all of `docs/`.
+> The always-loaded entry is [AGENTS.md](../AGENTS.md); humans start at [README.md](../README.md).
+
+## How to use this router
+
+1. Find the row that matches the task (or the closest match).
+2. Open the linked **index** first; from there open only the linked detail docs.
+3. Before editing, produce the Reading Contract required by `AGENTS.md`.
+4. Before finishing, update every item in “Update before done”.
+5. No matching row or unclear route → search the nearest domain index; if still unclear, ask.
+
+Long-term routing should stay within three hops:
+`AGENTS.md` → this file → one domain index → the relevant detail docs.
+
+## Task router
+
+| Task trigger | Next read (only matching items) | Update before done |
+| --- | --- | --- |
+| New requirement / behavior change | [Requirements](requirements/INDEX.md) → domain spec | Spec + acceptance criteria/tests |
+| Architecture / cross-module change | [Architecture](architecture/INDEX.md) → module doc + linked ADR | Architecture/boundary docs; add ADR for significant choices |
+| Bug / incident | [Architecture](architecture/INDEX.md) to locate module → related spec; relevant runbook if present | Spec if behavior is clarified; runbook for a new failure mode |
+| Database migration | `docs/architecture/data.md` + migration runbook | Regenerate schema docs; ADR if boundaries change |
+| API contract change | Requirement spec + `docs/architecture/api.md` | Spec + contract source + consumer tests |
+| Command / dependency / deployment change | `AGENTS.md` command section + relevant runbook | Command list or runbook |
+| Writing or changing tests | [Testing](testing/INDEX.md) → [Test strategy](testing/strategy.md) | Tests, impact map, docs if behavior changed |
+
+Add project-specific rows only when the domain exists. Remove example rows that do not
+apply; never leave links to files that do not exist.
+
+## Domain indexes
+
+- Requirements: [requirements/INDEX.md](requirements/INDEX.md)
+- Architecture: [architecture/INDEX.md](architecture/INDEX.md)
+- Testing: [testing/INDEX.md](testing/INDEX.md) and [strategy](testing/strategy.md)
+- Decisions: [adr/INDEX.md](adr/INDEX.md)
+- Runbooks: `docs/runbooks/` — add an index when the first runbook exists
+- Generated reference: `docs/generated/` — generated from source, never hand-edited
+
+## Update triggers
+
+- Requirement or acceptance criteria changes → update the requirement/spec and its tests.
+- Module responsibility, dependency direction, data flow changes → update architecture docs.
+- Significant architecture choice → add an ADR; mark the replaced one `superseded by`.
+- Command, environment, permission or runbook changes → update `AGENTS.md` / runbook.
+- Never duplicate the same fact in several places; link to its canonical location.
+
+## Maintenance
+
+- Keep this file to one screen (about 100 lines or fewer).
+- Periodically check for stale routes, dead links and docs that no longer match code.
+- If an index row is wrong, fix the index first, then the detail docs.

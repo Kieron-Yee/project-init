@@ -1,0 +1,31 @@
+# Requirements index
+
+> Router for requirements. Read only the row for the domain being changed, then
+> open its spec. The full requirement text never belongs in this index.
+> Back to the root router: [docs/index.md](../index.md).
+
+## Domains
+
+| Requirement domain | Spec | Code scope | Acceptance tests | Related ADR |
+| --- | --- | --- | --- | --- |
+| `{{REQ_DOMAIN}}` | [{{REQ_SPEC_NAME}}]({{REQ_SPEC_FILE}}) | `{{REQ_CODE_SCOPE}}` | `{{REQ_TEST_PATH}}` | `{{REQ_ADR_IDS}}` |
+
+The row above is a placeholder. Replace it with at least one real domain, or delete
+the table when no requirement exists yet. Do not leave template placeholders in a
+generated file.
+
+## Conventions
+
+- Stable requirement IDs: `REQ-<DOMAIN>-<NN>` (for example `REQ-BILL-01`).
+- Each spec states its status, scope/non-goals, acceptance criteria and linked tests.
+- Tests for an acceptance criterion should reference its requirement ID in the test
+  name, metadata or test plan so the link is searchable.
+- If an acceptance criterion has no automated test, state that gap explicitly.
+- If the source of truth for a requirement lives outside the repository, name the
+  external system and lookup/ID rule here; keep the implementation spec locally.
+
+## When to update
+
+- Before implementing a new behavior or changing an existing requirement.
+- After a bug reveals a previously undocumented rule or acceptance criterion.
+- When a requirement is retired: mark its status and link the replacement.
