@@ -130,6 +130,14 @@ class VerifyInitTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn("invalid JSON", result.stdout)
 
+    def test_placeholder_in_unmanaged_existing_doc_is_not_blocking(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_valid_scaffold(root)
+            (root / "docs/legacy.md").write_text("Example template syntax: {{ old_var }}\n", encoding="utf-8")
+            result = run_script(VERIFY, "--root", str(root))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 class InspectRepoTests(unittest.TestCase):
     def test_inventory_reports_stack_and_gaps(self) -> None:

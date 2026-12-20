@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -42,22 +41,6 @@ LINK_CHECK_FILES = [
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\n]+)\)")
 FENCE_RE = re.compile(r"^(```|~~~).*?^\1\s*$", re.MULTILINE | re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`+[^`\n]*`+")
-
-
-def is_template_path(path: Path, root: Path) -> bool:
-    try:
-        rel = path.relative_to(root).as_posix()
-    except ValueError:
-        return True
-    parts = Path(rel).parts
-    name = path.name.lower()
-    return (
-        "templates" in parts
-        or name.endswith(".tmpl")
-        or name.endswith("-template.md")
-        or name == "_template.md"
-        or name == "template.md"
-    )
 
 
 def strip_code(text: str) -> str:
@@ -115,21 +98,24 @@ def check_links(root: Path, rel: str, errors: list, warnings: list) -> None:
 
 
 def check_placeholders(root: Path, errors: list) -> None:
-    for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in {".git", "node_modules", ".venv", "venv", "dist", "build"}]
-        for name in filenames:
-            path = Path(dirpath) / name
-            if is_template_path(path, root):
-                continue
-            if path.suffix.lower() not in {".md", ".json"}:
-                continue
-            try:
-                text = path.read_text(encoding="utf-8", errors="replace")
-            except OSError:
-                continue
-            if "{{" in text or "}}" in text:
-                rel = path.relative_to(root).as_posix()
-                errors.append(f"{rel}: unresolved template placeholder '{{{{...}}}}'")
+    """Check only files managed by this Skill.
+
+    Existing project docs and example templates may legitimately contain template
+    syntax. Limiting the check prevents unrelated docs from blocking init.
+    """
+    managed = sorted(set(REQUIRED_FILES + LINK_CHECK_FILES))
+    for rel in managed:
+        path = root / rel
+        if not path.is_file() or path.suffix.lower() not in {".md", ".json"}:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if path.suffix.lower() == ".md":
+            text = strip_code(text)
+        if "{{" in text or "}}" in text:
+            errors.append(f"{rel}: unresolved template placeholder '{{{{...}}}}'")
 
 
 def validate_test_map(root: Path, errors: list, warnings: list) -> None:
